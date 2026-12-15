@@ -12,10 +12,10 @@ relatedWork: /open-source/nido
 relatedWorkLabel: "Nido: advanced security, unmatched approachability. The web's next authentication system, for humans and agents. Built on Stellar."
 audience: Protocols and products
 network: Stellar
-description: "All new Nidos are now quantum-ready. Try it on testnet; reach out for a mainnet invite code."
+description: "All new Nido wallets are now quantum-ready with dual-signing: Nido's gorgeous passkey flow signs with both WebAuthn and a quantum-hardened ML-DSA-65."
 ---
 
-# TL;DR
+## TL;DR
 
 * Hybrid passkey + ML-DSA accounts by default, and every transaction needs both signatures.
 * No seed phrase: the ML-DSA key is derived from the passkey via the WebAuthn PRF extension each time you sign, so nothing is stored, and it follows the passkey to your other devices.
@@ -28,7 +28,7 @@ description: "All new Nidos are now quantum-ready. Try it on testnet; reach out 
   <iframe src="https://www.youtube-nocookie.com/embed/z6I98rHW1m4?si=bsRqz1Hc9FBUnqlC" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
-# Everyone: Post-Quantum, Now
+## Everyone: Post-Quantum, Now
 
 Two weeks ago, the US National Security Agency [urged everyone](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/) (or at least: everyone who maintains computer systems) to update to quantum-ready cryptography. AI and quantum computing advances will soon break the cryptography that protects most computer systems.
 
@@ -37,7 +37,7 @@ Two weeks ago, the US National Security Agency [urged everyone](https://www.nsa.
 
 Within our own spheres, we saw the mad scrabble to comply. All hands on deck, breakneck chatter in the Slack threads, community calls to get the word out, and for those of us who maintain wallets: an urgent request from an SDF Project Manager to update to quantum-ready cryptography.
 
-# Stellar is uniquely positioned
+## Stellar is uniquely positioned
 
 As SDF communicated in [their own blog post](https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update), Stellar is ready to meet this moment. [Protocol 30](https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar) has been [live on mainnet](https://developers.stellar.org/docs/networks/software-versions) since November 23, 2026, adding [post-quantum cryptography](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md) as a core primitive.
 
@@ -47,7 +47,7 @@ Such accounts are not the default on Stellar yet. Also called "C- accounts" (bec
 
 Stellar is aware of this, which is why they have accelerated the rollout of the rest of their quantum-preparedness plan, as outlined in their blog post.
 
-# Nido is uniquely positioned
+## Nido is uniquely positioned
 
 Enter Nido.
 
@@ -59,7 +59,7 @@ No classic "G- account" quantum-readiness yet? No problem. Nido makes smart acco
 
 And we've had quantum-readiness baked into our architecture all along.
 
-# Post-Quantum since before Stellar
+## Post-Quantum since before Stellar
 
 Before Stellar launched Protocol 30 with ML-DSA keys, we implemented ML-DSA [within a smart contract](https://github.com/nidohq/nido/issues/142) so that we could get ahead of this transition.
 
@@ -78,11 +78,11 @@ Then every transaction signs with both. Dual-signing. If one key gets compromise
 
 Best of all, this all still uses the uber-user-friendly "no seed phrase" architecture that we love about Nido. Your passkey——your fingerprint, your face——acts as your authentication layer. No seed phrase to write down, nothing to forget. You can still enlist the help of friends to get you back in, if you get locked out or hacked.
 
-# One caveat
+## One caveat
 
 If you're on a device or browser that [doesn't support PRF](https://caniuse.com/?search=prf), then we can't generate the ML-DSA key. In this case, Nido falls back to passkey-only, the way it worked before, and gives you a warning.
 
-# Try it
+## Try it
 
 Live on testnet:
 

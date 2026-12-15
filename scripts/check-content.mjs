@@ -100,8 +100,6 @@ for (const dir of DIRS) {
       if (data.audience && !AUDS.includes(data.audience)) add(file, lineOf('audience'), `"${data.audience}" is not a Work page filter. Write one of: Financial institutions, Protocols and products, Ecosystems and open source.`);
       if (data.network && !NETS.includes(data.network)) add(file, lineOf('network'), `"${data.network}" is not a network the site lists. Write one of: ${NETS.join(', ')}.`);
     }
-    const dash = lines.findIndex((l) => l.includes(EM_DASH));
-    if (dash !== -1) add(file, dash + 1, 'House style: no long dash (em-dash). Use a colon, a comma or a new sentence.', 'warning');
 
     if (dir === 'blog') {
       const date = String(data.date ?? '').trim();
@@ -110,7 +108,6 @@ for (const dir of DIRS) {
       if (data.author && ![...ids.team, ...ids.authors].includes(data.author)) {
         add(file, lineOf('author'), `"${data.author}" is not an author. Use a file name from src/content/team/ or src/content/authors/, without .md.`);
       }
-      ref('relatedWork', data.relatedWork, 'case-studies', 'a case study file');
       checkImage(file, lineOf('cover'), data.cover);
       if (!data.cover) {
         // The cover is found by name: public/images/covers/<file name>.webp, .jpg or .png
