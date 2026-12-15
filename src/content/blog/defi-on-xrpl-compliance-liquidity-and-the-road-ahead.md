@@ -8,7 +8,7 @@ date: November 13, 2026
 readMinutes: '4'
 cover: /images/covers/defi-on-xrpl-compliance-liquidity-and-the-road-ahead.webp
 coverCaption: ''
-relatedWork: ripple
+relatedWork: /case-studies/ripple
 relatedWorkLabel: Ripple's accelerator cohorts and hackathons
 # While Ripple is hidden (src/data/curation.ts), this bio replaces the one above
 # and the Related work link is left out.

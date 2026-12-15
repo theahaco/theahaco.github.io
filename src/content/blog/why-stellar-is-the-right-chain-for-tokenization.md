@@ -8,7 +8,7 @@ date: November 9, 2026
 readMinutes: '3'
 cover: /images/covers/why-stellar-is-the-right-chain-for-tokenization.webp
 coverCaption: ''
-relatedWork: societe-generale-forge
+relatedWork: /case-studies/societe-generale-forge
 relatedWorkLabel: EURCV, a regulated euro stablecoin on Stellar
 audience: Financial institutions
 network: Stellar

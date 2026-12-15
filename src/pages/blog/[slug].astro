@@ -90,7 +90,7 @@ const articleLd = ld({
           {d.relatedWorkLabel && (
             <div class="art_related">
               <p class="work_eyebrow">Related work</p>
-              <a class="art_related-link" href={d.relatedWork ? `/case-studies/${d.relatedWork}` : '/#work'}>{d.relatedWorkLabel}</a>
+              <a class="art_related-link" href={d.relatedWork || '/#work'}>{d.relatedWorkLabel}</a>
             </div>
           )}
         </div>

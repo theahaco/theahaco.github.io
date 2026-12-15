@@ -8,7 +8,7 @@ date: November 25, 2026
 readMinutes: '3'
 cover: /images/covers/why-xrpl-is-the-right-chain-for-tokenization.webp
 coverCaption: ''
-relatedWork: ripple
+relatedWork: /case-studies/ripple
 relatedWorkLabel: Ripple's accelerator cohorts and hackathons
 # While Ripple is hidden (src/data/curation.ts), this bio replaces the one above
 # and the Related work link is left out.

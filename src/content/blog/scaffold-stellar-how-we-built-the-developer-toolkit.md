@@ -8,7 +8,7 @@ date: November 4, 2026
 readMinutes: '3'
 cover: /images/covers/scaffold-stellar-how-we-built-the-developer-toolkit.webp
 coverCaption: ''
-relatedWork: stellar-development-foundation
+relatedWork: /case-studies/stellar-development-foundation
 relatedWorkLabel: 'Stellar Development Foundation: tooling and public goods'
 audience: Ecosystems and open source
 network: Stellar
