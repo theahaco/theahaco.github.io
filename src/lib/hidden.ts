@@ -48,7 +48,7 @@ function strip(v: unknown, top: boolean): unknown {
   let out: Obj = {};
   for (const [k, x] of Object.entries(v)) if (k !== 'ifClientHidden') out[k] = strip(x, false);
   // An article's "Related work" link to a hidden case study.
-  if (top && isHiddenClient(out.relatedWork as string)) out = { ...out, relatedWork: '', relatedWorkLabel: '' };
+  if (top && (isHiddenClient(out.relatedWork as string) || linksToHiddenClient(out.relatedWork as string))) out = { ...out, relatedWork: '', relatedWorkLabel: '' };
   const overrides = v.ifClientHidden;
   if (isObj(overrides)) for (const [client, fields] of Object.entries(overrides)) if (isHiddenClient(client) && isObj(fields)) out = merge(out, fields);
   return out;
