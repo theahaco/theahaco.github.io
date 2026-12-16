@@ -12,6 +12,13 @@ import { join } from 'node:path';
 export function ogImageFor(id: string): string | undefined {
   return existsSync(join(process.cwd(), 'public', 'images', 'og', `${id}.png`)) ? `/images/og/${id}.png` : undefined;
 }
+export type Author = Awaited<ReturnType<typeof authors>>[number];
+
+/** Compact article-list credits; full names remain on the article itself. */
+export function authorByline(authors: Author[]): string {
+  if (authors.length > 2) return 'Multiple authors';
+  return authors.map((a) => a.name.replace(/ \(.*\)/, '')).join(' and ');
+}
 
 /**
  * Article cover: the `cover` field when set, otherwise the image named after
@@ -99,10 +106,12 @@ export async function posts() {
   return (await getCollection('blog', (e) => !e.data.draft && !(PRODUCTION && isScheduled(e.data.date))))
     .map((p) => ({ ...p, data: withoutHiddenClients(p.data) }))
     .map((p) => {
-      const author = allAuthors.find((a) => a.id === p.data.author);
-      if (p.data.author && !author) throw new Error(`Blog post "${p.id}" references unknown or draft author "${p.data.author}". Add a published file to src/content/team/ or src/content/authors/.`);
-      // List bylines keep article overrides; the article uses the author record.
-      return { ...p, author, data: { ...p.data, authorName: p.data.authorName || author?.name.replace(/ \(.*\)/, '') || '', authorRole: p.data.authorRole || author?.role || '' } };
+      const authors = p.data.authors.map((entry) => {
+        const author = allAuthors.find((a) => a.id === entry.id);
+        if (!author) throw new Error(`Blog post "${p.id}" references unknown or draft author "${entry.id}". Add a published file to src/content/team/ or src/content/authors/.`);
+        return { ...author, bio: entry.bio || author.role };
+      });
+      return { ...p, authors };
     })
     .sort(byDateDesc);
 }

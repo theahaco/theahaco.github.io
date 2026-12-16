@@ -87,10 +87,11 @@ const blog = defineCollection({
     category: str, // eyebrow
     lede: str,
     description: str, // search description (160 characters max); defaults to the lede
-    author: str, // slug from team or authors (team members also list the post under "Writing")
-    authorName: str,
-    authorRole: str,
-    authorBio: str,
+    authors: z.array(z.object({
+      id: z.string().min(1), // slug from team or authors; credit order
+      bio: str, // article-specific bio; falls back to the author's role
+      ifClientHidden: ifClientHidden,
+    })).min(1).refine((entries) => new Set(entries.map((a) => a.id)).size === entries.length, 'Each author may appear only once.'),
     date: str, // as written, e.g. "September 1, 2026"
     readMinutes: str,
     cover: str,

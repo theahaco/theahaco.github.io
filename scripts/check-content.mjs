@@ -18,6 +18,12 @@ const files = (dir) => readdirSync(join(ROOT, dir)).filter((f) => !f.startsWith(
 // Entry ids: the file name without .md, or the `slug` field when a file sets one.
 const idOf = (d, f) => (readFileSync(join(ROOT, 'src/content', d, f), 'utf8').match(/^---[\s\S]*?^slug:\s*['"]?([\w-]+)/m) || [])[1] || f.slice(0, -3);
 const ids = Object.fromEntries(DIRS.map((d) => [d, files(`src/content/${d}`).filter((f) => f.endsWith('.md')).map((f) => idOf(d, f))]));
+const publishedAuthors = ['team', 'authors'].flatMap((dir) => files(`src/content/${dir}`).filter((f) => f.endsWith('.md')).flatMap((f) => {
+  const source = readFileSync(join(ROOT, 'src/content', dir, f), 'utf8');
+  const frontmatter = source.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const doc = parseDocument(frontmatter?.[1] || '');
+  return doc.errors.length || doc.toJS()?.draft === true ? [] : [idOf(dir, f)];
+}));
 for (const f of files('src/content/authors').filter((f) => f.endsWith('.md'))) {
   const id = idOf('authors', f);
   if (ids.team.includes(id)) add(`src/content/authors/${f}`, 1, `Author ID collision: "${id}" exists in both src/content/team/ and src/content/authors/. Rename one file or keep the author in only one collection.`);
@@ -105,8 +111,22 @@ for (const dir of DIRS) {
       const date = String(data.date ?? '').trim();
       if (!new RegExp(`^(${MONTHS}) ([1-9]|[12][0-9]|3[01]), 20[0-9]{2}$`).test(date) && !/^20\d\d-\d\d-\d\d$/.test(date))
         add(file, lineOf('date'), date ? `Write the date like November 20, 2026 (month in English, day, comma, year). "${date}" would show a wrong date or publish the article at once.` : 'Add the publication date, written like November 20, 2026.');
-      if (data.author && ![...ids.team, ...ids.authors].includes(data.author)) {
-        add(file, lineOf('author'), `"${data.author}" is not an author. Use a file name from src/content/team/ or src/content/authors/, without .md.`);
+      for (const key of ['author', 'authorBio', 'authorName', 'authorRole']) {
+        if (key in data) add(file, lineOf(key), `The ${key} field has been replaced by authors: a list of entries with id and optional bio.`);
+      }
+      if (!Array.isArray(data.authors) || !data.authors.length) {
+        add(file, lineOf('authors'), 'Add authors: with at least one entry, for example "- id: enzo-soyer" indented by two spaces.');
+      } else {
+        const seen = new Set();
+        for (const author of data.authors) {
+          if (!author || typeof author !== 'object' || typeof author.id !== 'string' || !author.id.trim()) {
+            add(file, lineOf('authors'), 'Each authors entry needs an id: the file name from src/content/team/ or src/content/authors/, without .md.');
+            continue;
+          }
+          if (!publishedAuthors.includes(author.id)) add(file, lineOf('authors'), `"${author.id}" is an unknown or draft author. Use a published file from src/content/team/ or src/content/authors/, without .md.`);
+          if (seen.has(author.id)) add(file, lineOf('authors'), `Duplicate author "${author.id}": each author may appear only once.`);
+          seen.add(author.id);
+        }
       }
       checkImage(file, lineOf('cover'), data.cover);
       if (!data.cover) {

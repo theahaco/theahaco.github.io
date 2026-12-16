@@ -7,7 +7,7 @@
 // src/scripts/work.js only filters and switches views. Each filtered item
 // carries its audience (data-fa); the tools count as one item each
 // (data-wk-count).
-import { caseStudies, posts, tools, formatDate, nobr, orderBy } from '../lib/content';
+import { caseStudies, posts, tools, formatDate, nobr, orderBy, authorByline } from '../lib/content';
 import { workOrder, workWideCases } from '../data/curation';
 import { toolIcons } from '../lib/toolIcons';
 import WorkTile from './WorkTile.astro';
@@ -72,11 +72,11 @@ const allianceRow = (cs: (typeof alliances)[number]): PrecedentRow => ({
                 </div>
               </div>
               <h2 class="work_article-h3" data-row="title" set:html={nobr(post.data.title)} />
-              {(post.data.readMinutes || post.data.authorName) && (
+              {(post.data.readMinutes || post.authors.length > 0) && (
                 <p class="wk_rowline">
                   {post.data.readMinutes && <span data-row="min">{post.data.readMinutes}</span>}
-                  {post.data.readMinutes && <span> min · </span>}
-                  {post.data.authorName && <span data-row="author">{post.data.authorName}</span>}
+                  {post.data.readMinutes && <span> min{post.authors.length > 0 && ' · '}</span>}
+                  {post.authors.length > 0 && <span data-row="author">{authorByline(post.authors)}</span>}
                 </p>
               )}
             </div>

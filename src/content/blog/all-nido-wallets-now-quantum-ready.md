@@ -2,8 +2,11 @@
 title: "Nido: Now Quantum-Ready"
 category: Protocols
 lede: "All new Nido wallets are now quantum-ready with dual-signing. The same simple, secure fingerprint or face scan as before now signs every transaction with two keys: the WebAuthn-standard key used previously, plus a quantum-hardened ML-DSA-65 key."
-author: elizabeth-engelman
-authorBio: Principal Engineer at The Aha Company; lead engineer on Nido since July 2026
+authors:
+  - id: elizabeth-engelman
+    bio: Principal Engineer at The Aha Company; lead engineer on Nido since July 2026
+  - id: chad-ostrowski
+    bio: CTO at The Aha Company; Product Manager on Nido
 date: December 16, 2026
 readMinutes: '3'
 cover: /images/covers/all-nido-wallets-now-quantum-ready.webp

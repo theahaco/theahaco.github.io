@@ -48,7 +48,7 @@ const links = [
   { key: 'email', label: 'Email', href: d.links.email && d.links.email.includes('@') && !d.links.email.startsWith('mailto:') ? `mailto:${d.links.email}` : d.links.email },
 ].filter((l) => l.href && l.href !== '#');
 const engagements = orderBy(await caseStudies(), engagementOrder).filter((c) => c.data.team.includes(member.id));
-const writing = (await posts()).filter((p) => p.data.author === member.id);
+const writing = (await posts()).filter((p) => p.authors.some((a) => a.id === member.id));
 const built = (await tools()).filter((t) => t.data.built.includes(member.id));
 
 // A logo in the precedent tile: 20 px high and at most 56 px wide, in the
