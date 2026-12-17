@@ -2,19 +2,19 @@
 title: Why XRPL is the right chain for tokenization
 category: Institutions
 lede: On the XRP Ledger, issuing a token, approving who may hold it, freezing a balance and clawing it back are functions of the ledger itself. A regulated issuer configures them instead of writing and auditing token code, and banks and asset managers already issue there.
-author: enzo-soyer
-authorBio: CEO of The Aha Company, a Ripple program partner for accelerator mentoring and developer experience on the XRP Ledger.
+authors:
+  - id: enzo-soyer
+    bio: CEO of The Aha Company, a Ripple program partner for accelerator mentoring and developer experience on the XRP Ledger.
+    # Replace this bio while Ripple is hidden (src/data/curation.ts).
+    ifClientHidden:
+      ripple:
+        bio: CEO of The Aha Company, an integration partner for financial institutions bringing assets onchain.
 date: November 25, 2026
 readMinutes: '3'
 cover: /images/covers/why-xrpl-is-the-right-chain-for-tokenization.webp
 coverCaption: ''
-relatedWork: ripple
+relatedWork: /case-studies/ripple
 relatedWorkLabel: Ripple's accelerator cohorts and hackathons
-# While Ripple is hidden (src/data/curation.ts), this bio replaces the one above
-# and the Related work link is left out.
-ifClientHidden:
-  ripple:
-    authorBio: CEO of The Aha Company, an integration partner for financial institutions bringing assets onchain.
 audience: Financial institutions
 network: XRPL
 description: 'On the XRP Ledger, issuer controls are ledger settings, and banks and asset managers already issue there. Why XRPL fits tokenization, and what to check first.'

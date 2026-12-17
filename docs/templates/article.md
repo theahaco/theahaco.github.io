@@ -36,13 +36,14 @@ date: November 20, 2026
 readMinutes: 4
 # Reading time, in minutes.
 
-author: enzo-soyer
-# The author's file name in src/content/team/ or src/content/authors/,
+authors:
+  - id: enzo-soyer
+    bio: "CEO of The Aha Company. Stellar Community Fund reviewer and co-author of SEP-61."
+# Add another "- id: ..." entry for each coauthor, in credit order.
+# Each id is a file name in src/content/team/ or src/content/authors/,
 # without .md: enzo-soyer, the-aha-company... Name, role and image come
-# from that file. Current team members also list the article on their profile.
-
-authorBio: "CEO of The Aha Company. Stellar Community Fund reviewer and co-author of SEP-61."
-# One line shown at the end of the article.
+# from that file. Every current team author lists the article on their profile.
+# bio is optional: one line shown at the end, defaulting to the author's role.
 
 cover: ""
 # Leave this empty. Upload the cover to public/images/covers/ with the same

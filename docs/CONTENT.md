@@ -70,7 +70,7 @@ after the pull request is merged.
 GitHub asks Enzo to review automatically. Once he approves, click **Merge
 pull request**, then **Confirm merge**. About two minutes later the article
 is on theaha.co: its own page, the home page (the three most recent
-articles), the Work page (Articles), the author's team page (if they have
+articles), the Work page (Articles), each author's team page (if they have
 one) and the sitemap.
 
 ## Schedule an article
@@ -123,8 +123,22 @@ person then appears on About and on every team page.
 
 ## Company, guest and former-team authors
 
-Set an article's `author` to `the-aha-company` to publish under the company
-name and logo, linked to the homepage.
+Every article has an `authors` list, even for a single author. Each entry
+has an `id` (the author's file name without `.md`) and an optional `bio`
+specific to that article. Without a bio, the footer shows their role.
+Add coauthors as additional entries, in credit order; do not repeat IDs.
+Names, portraits and links come from the author records.
+
+Use `id: the-aha-company` in an article's `authors` list to publish under
+the company name and logo, linked to the homepage. See the
+[article template](templates/article.md) for the YAML structure.
+
+One author shows their name and role in the byline; two show both linked
+names with overlapping portraits; three or more show “Multiple authors,”
+linked to the full author cards. All authors get footer cards and
+structured-data credit, and all current team authors list the article on
+their profiles. For a client-sensitive bio, put `ifClientHidden` inside
+that author's entry, with a replacement `bio` under the client ID.
 
 For other authors without a team profile, create
 `src/content/authors/jane-doe.md` with frontmatter fields `name`, optional

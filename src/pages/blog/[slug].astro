@@ -4,6 +4,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Cta from '../../components/Cta.astro';
+import AuthorByline from '../../components/AuthorByline.astro';
 import { posts, formatDate, parseDate, ogImageFor, coverFor, nobr } from '../../lib/content';
 import { siteUrl, ld } from '../../lib/ld';
 
@@ -16,7 +17,7 @@ const d = post.data;
 const cover = coverFor(post.id, d.cover);
 const { Content, headings } = await render(post);
 const toc = headings.filter((h) => h.depth === 2);
-const author = post.author;
+const authors = post.authors;
 const more = (await posts()).filter((p) => p.id !== post.id).slice(0, 2);
 const base = siteUrl(Astro.site);
 const pageUrl = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
@@ -32,7 +33,7 @@ const articleLd = ld({
   mainEntityOfPage: pageUrl,
   datePublished: published,
   image: cover ? new URL(cover.replace(/^\//, ''), base).href : undefined,
-  author: author && { '@type': author.type, name: author.name, url: author.link ? new URL(author.link, base).href : undefined },
+  author: authors.map((author) => ({ '@type': author.type, name: author.name, url: author.link ? new URL(author.link, base).href : undefined })),
   publisher: { '@type': 'Organization', '@id': base + '#organization', name: 'The Aha Company', url: base },
 });
 ---
@@ -48,13 +49,7 @@ const articleLd = ld({
           {d.lede && <p class="art_lede">{d.lede}</p>}
         </div>
         <div class="art_byline">
-          <div class="art_author">
-            {author?.portrait && <img alt="" class="art_avatar" src={author.portrait} />}
-            <div>
-              {author && <p class="art_author-name">{author.link ? <a href={author.link}>{author.name}</a> : author.name}</p>}
-              {author?.role && <p class="art_author-role">{author.role}</p>}
-            </div>
-          </div>
+          <AuthorByline authors={authors} authorsHref="#authors" />
           <div class="blog_author">
             {d.date && <time class="inline-text" datetime={published}>{formatDate(d.date, 'long')}</time>}{d.date && d.readMinutes && <span class="inline-text"> · </span>}{d.readMinutes && <span class="inline-text">{d.readMinutes} min read</span>}
           </div>
@@ -80,17 +75,21 @@ const articleLd = ld({
         </aside>
         <div class="blog_richtext w-richtext"><Content /></div>
         <div class="art_footer">
-          <div class="art_authorcard">
-            {author?.portrait && <img alt="" class="art_avatar48" src={author.portrait} />}
-            <div>
-              {author && <p class="art_author-name">{author.link ? <a href={author.link}>{author.name}</a> : author.name}</p>}
-              {d.authorBio && <p class="art_bio">{d.authorBio}</p>}
-            </div>
+          <div id="authors" class="art_authorcards">
+            {authors.map((author) => (
+              <div class="art_authorcard">
+                {author.portrait && <img alt="" class="art_avatar48" src={author.portrait} width="48" height="48" />}
+                <div>
+                  <p class="art_author-name">{author.link ? <a href={author.link}>{author.name}</a> : author.name}</p>
+                  {author.bio && <p class="art_bio">{author.bio}</p>}
+                </div>
+              </div>
+            ))}
           </div>
           {d.relatedWorkLabel && (
             <div class="art_related">
               <p class="work_eyebrow">Related work</p>
-              <a class="art_related-link" href={d.relatedWork ? `/case-studies/${d.relatedWork}` : '/#work'}>{d.relatedWorkLabel}</a>
+              <a class="art_related-link" href={d.relatedWork || '/#work'}>{d.relatedWorkLabel}</a>
             </div>
           )}
         </div>
@@ -126,3 +125,7 @@ const articleLd = ld({
   </main>
   <Cta heading="Working on something similar? Talk to an engineer." />
 </BaseLayout>
+
+<style>
+  .art_authorcards { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 132px; }
+</style>

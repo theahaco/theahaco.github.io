@@ -2,19 +2,19 @@
 title: 'DeFi on XRPL: compliance, liquidity and the road ahead'
 category: Protocols
 lede: 'XRPL keeps adding the pieces regulated DeFi needs at the protocol level: issuer controls, credentials, permissioned domains and a permissioned exchange. What is live, what is still missing, and how we advise teams issuing regulated assets on it today.'
-author: the-aha-company
-authorBio: A Ripple program partner for accelerator mentoring and developer experience on the XRP Ledger.
+authors:
+  - id: the-aha-company
+    bio: A Ripple program partner for accelerator mentoring and developer experience on the XRP Ledger.
+    # Replace this bio while Ripple is hidden (src/data/curation.ts).
+    ifClientHidden:
+      ripple:
+        bio: An integration partner for financial institutions bringing assets onchain.
 date: November 13, 2026
 readMinutes: '4'
 cover: /images/covers/defi-on-xrpl-compliance-liquidity-and-the-road-ahead.webp
 coverCaption: ''
-relatedWork: ripple
+relatedWork: /case-studies/ripple
 relatedWorkLabel: Ripple's accelerator cohorts and hackathons
-# While Ripple is hidden (src/data/curation.ts), this bio replaces the one above
-# and the Related work link is left out.
-ifClientHidden:
-  ripple:
-    authorBio: An integration partner for financial institutions bringing assets onchain.
 audience: Protocols and products
 network: XRPL
 order: 1

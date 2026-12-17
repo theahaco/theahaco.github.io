@@ -1,0 +1,40 @@
+---
+import type { Author } from '../lib/content';
+
+interface Props {
+  authors: Author[];
+  authorsHref: string;
+}
+const { authors, authorsHref } = Astro.props;
+const single = authors.length === 1;
+---
+{authors.length > 0 && (
+  <div class="art_author">
+    {authors.some((a) => a.portrait) && (
+      <div class:list={['author_avatars', !single && 'author_avatars--stacked']} aria-hidden="true">
+        {authors.filter((a) => a.portrait).map((author) => (
+          <img alt="" class="art_avatar" src={author.portrait} width="40" height="40" />
+        ))}
+      </div>
+    )}
+    <div class="author_text">
+      <p class="art_author-name">
+        {authors.length > 2 ? <a href={authorsHref}>Multiple authors</a> : authors.map((author, index) => (
+          <Fragment>{index > 0 && ' and '}{author.link ? <a href={author.link}>{author.name}</a> : author.name}</Fragment>
+        ))}
+      </p>
+      {single && authors[0].role && <p class="art_author-role">{authors[0].role}</p>}
+    </div>
+  </div>
+)}
+
+<style>
+  .art_author { min-width: 0; max-width: 100%; }
+  .author_avatars { display: flex; flex-shrink: 0; }
+  .author_avatars--stacked .art_avatar { box-shadow: 0 0 0 2px var(--white); }
+  .author_avatars--stacked .art_avatar + .art_avatar { margin-left: -12px; }
+  .author_text { min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 479px) {
+    .art_author { flex-wrap: wrap; row-gap: 8px; }
+  }
+</style>
