@@ -7,7 +7,7 @@ authors:
     bio: Principal Engineer at The Aha Company; lead engineer on Nido since July 2026
   - id: chad-ostrowski
     bio: CTO at The Aha Company; Product Manager on Nido
-date: December 16, 2026
+date: December 17, 2026
 readMinutes: '3'
 cover: /images/covers/all-nido-wallets-now-quantum-ready.webp
 coverCaption: ''
@@ -44,7 +44,7 @@ We saw the whole Stellar community mobilize. All hands on deck, breakneck chatte
 
 As Stellar Development Foundation (SDF) communicated in [their own blog post](https://stellar.org/blog/foundation-news/stellars-quantum-preparedness-update), Stellar is ready to meet this moment. [Protocol 30](https://stellar.org/blog/developers/introducing-bell-protocol-30-on-stellar) has been [live on mainnet](https://developers.stellar.org/docs/networks/software-versions) since November 23, 2026, adding [post-quantum cryptography](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0087.md) as a core primitive.
 
-Specifically, it adds [ML-DSA-65](https://en.wikipedia.org/wiki/ML-DSA) signature verification to Stellar's contracts and contract-based accounts.
+Specifically, it adds [ML-DSA](https://en.wikipedia.org/wiki/ML-DSA) signature verification to Stellar's contracts and contract-based accounts.
 
 Such accounts are not common on Stellar yet, and they're not the default. Also called "C- accounts" (because they start with the letter C), "smart accounts" or "passkey accounts", they have been possible on Stellar [for two years](https://meridian.stellar.org/sessions/2024/enabling-defi-adoption-through-passkeys), but ecosystem rollout has been slow. And "classic accounts" (also called "G-accounts" because they start with the letter G) will likely always be a part of Stellar's architecture; indeed, most Stellar wallets still focus exclusively on these accounts. Protocol 30 did not add post-quantum signing to them.
 
@@ -75,11 +75,11 @@ Now when you sign up for Nido, you get two keys:
 1. The same passkey as before, created using the WebAuthn standard (the [now-ubiquitous](https://caniuse.com/?search=webauthn) standard that allows websites and apps to use your fingerprint or face, generating a keypair that gets stored in a secure enclave on your device).
 2. A second ML-DSA-65 key, generated from the [PRF](https://en.wikipedia.org/wiki/Pseudorandom_function_family) output of the first.
 
-Both must sign, so an attacker has to break both.
+Both must sign, so an attacker has to break both. Dual signing is common in the industry: see, for example [Signal's Triple Ratchet protocol](https://signal.org/docs/specifications/doubleratchet/#combining-double-ratchets-for-hybrid-security).
 
 Best of all, this all still uses the uber-user-friendly "no seed phrase" architecture that we love about Nido. Your passkey is your authentication layer:your fingerprint or your face. No seed phrase to write down, nothing to forget. You can still enlist the help of friends to get you back in, if you get locked out or hacked.
 
-One caveat: If you're on a device or browser that [doesn't support PRF](https://caniuse.com/?search=prf) then we can't generate the ML-DSA key. In this case, Nido falls back to passkey-only, the way it worked before, and gives you a warning.
+One caveat: If you're on a device or browser that [doesn't support PRF](https://www.corbado.com/blog/passkeys-prf-webauthn) then we can't generate the ML-DSA key. In this case, Nido falls back to passkey-only, the way it worked before, and gives you a warning.
 
 ## Try it
 
